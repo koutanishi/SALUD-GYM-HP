@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud Gym — パーソナルトレーニング</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ─── PALETTE ───────────────────────────────────
+   bg-base   : #2c1a0e  ダークブラウン（ベース背景）
+   bg-mid    : #3d2410  少し明るいブラウン
+   accent    : #f26a1b  オレンジ（アクセント）
+   surface   : #f5ede6  クリームホワイト（カード背景）
+   text-dark : #1e0f06  本文（濃い）
+   white     : #ffffff
+─────────────────────────────────────────────── */
+:root {
+  --base:    #2c1a0e;
+  --mid:     #3d2410;
+  --raise:   #4e2f14;
+  --or:      #f26a1b;
+  --or-lt:   #f5884a;
+  --cream:   #f5ede6;
+  --cream2:  #ecddd4;
+  --ink:     #1e0f06;
+  --w:       #ffffff;
+  --w80:     rgba(255,255,255,.80);
+  --w55:     rgba(255,255,255,.55);
+  --w20:     rgba(255,255,255,.20);
+  --w10:     rgba(255,255,255,.10);
+  --line:    rgba(255,255,255,.12);
+  --or-line: rgba(242,106,27,.35);
+  --max:     1040px;
+  --pad:     clamp(20px,5vw,48px);
+  --sec:     clamp(56px,9vw,104px);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;height:-webkit-fill-available;}
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--base);
+  color:var(--w);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  min-height:-webkit-fill-available;
+}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);}
+.sec{padding:var(--sec) var(--pad);max-width:var(--max);margin:0 auto;}
+
+/* ─── TYPOGRAPHY ─── */
+.eyebrow{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(.6rem,1.5vw,.7rem);
+  letter-spacing:.3em;
+  color:var(--or-lt);
+  display:block;
+  margin-bottom:10px;
+}
+.heading{
+  font-size:clamp(1.65rem,4.5vw,2.8rem);
+  font-weight:300;
+  line-height:1.2;
+  color:var(--w);
+  margin-bottom:16px;
+}
+.heading strong{font-weight:700;}
+.body-text{
+  font-size:clamp(.85rem,2vw,.95rem);
+  color:var(--w80);
+  font-weight:300;
+  line-height:2;
+}
+.rule{width:28px;height:2px;background:var(--or);margin:16px 0 28px;}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-block;
+  font-family:'Noto Sans JP',sans-serif;
+  font-size:clamp(.78rem,2vw,.85rem);
+  font-weight:700;
+  letter-spacing:.08em;
+  padding:12px 32px;
+  white-space:nowrap;
+  border:none;
+  cursor:pointer;
+  transition:opacity .2s, background .2s;
+}
+.btn-or{background:var(--or);color:var(--w);}
+.btn-or:hover{background:var(--or-lt);}
+.btn-cream{background:var(--cream);color:var(--ink);}
+.btn-cream:hover{background:var(--cream2);}
+.btn-ol{background:transparent;color:var(--w);border:1px solid var(--w20);}
+.btn-ol:hover{background:var(--w10);border-color:var(--w80);}
+
+/* ─── PLACEHOLDERS ─── */
+.ph{
+  background:var(--w10);
+  border:1px dashed var(--w20);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--w55);
+  font-family:'Outfit',sans-serif;
+  font-size:.68rem;letter-spacing:.15em;
+}
+
+/* ─── HEADER ─── */
+.hd{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:54px;
+  background:var(--base);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--pad);
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.hd-logo{
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  font-size:clamp(.9rem,3vw,1.05rem);
+  letter-spacing:.22em;
+}
+.hd-logo em{font-style:normal;color:var(--or);}
+
+/* ─── HERO ─── */
+.hero{
+  margin-top:54px;
+  background:var(--base);
+  padding:clamp(52px,9vw,104px) var(--pad) clamp(48px,8vw,88px);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  max-width:var(--max);margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,5vw,72px);
+  align-items:center;
+}
+.hero-chip{
+  display:inline-block;
+  background:var(--or);
+  color:var(--w);
+  font-family:'Outfit',sans-serif;
+  font-size:.66rem;letter-spacing:.2em;
+  padding:5px 14px;margin-bottom:22px;
+}
+.hero-ttl{
+  font-size:clamp(2.6rem,6.5vw,5rem);
+  font-weight:300;line-height:1.1;
+  letter-spacing:-.02em;margin-bottom:18px;
+}
+.hero-ttl strong{font-weight:700;display:block;color:var(--or);}
+.hero-sub{
+  font-size:clamp(.85rem,2vw,.98rem);
+  color:var(--w80);line-height:1.9;margin-bottom:30px;
+}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* stat grid */
+.stat-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--line);
+}
+.sbox{background:var(--mid);padding:clamp(18px,3vw,32px) clamp(14px,2.5vw,24px);}
+.sbox.or{background:var(--or);}
+.sbox-n{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(2rem,4.5vw,3.2rem);
+  font-weight:200;color:var(--w);
+  line-height:1;letter-spacing:-.02em;
+}
+.sbox.or .sbox-n{color:var(--w);}
+.sbox-l{font-size:.73rem;color:var(--w55);margin-top:6px;line-height:1.55;}
+.sbox-badge{font-size:clamp(.95rem,2.2vw,1.2rem);font-weight:700;line-height:1.5;color:var(--w);}
+
+/* ─── SECTION VARIANTS ─── */
+/* white/cream bg sections */
+.sec-cream{background:var(--cream);color:var(--ink);}
+.sec-cream .eyebrow{color:var(--or);}
+.sec-cream .heading{color:var(--ink);}
+.sec-cream .body-text{color:#5a3a28;}
+.sec-cream .rule{background:var(--or);}
+
+/* mid brown */
+.sec-mid{background:var(--mid);}
+.sec-raise{background:var(--raise);}
+
+/* orange accent section */
+.sec-or{background:var(--or);}
+.sec-or .eyebrow{color:rgba(255,255,255,.7);}
+.sec-or .heading{color:var(--w);}
+.sec-or .body-text{color:rgba(255,255,255,.85);}
+.sec-or .rule{background:rgba(255,255,255,.5);}
+
+/* ─── CONCEPT ─── */
+.concept-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.cc{
+  background:var(--raise);
+  padding:clamp(24px,4vw,40px) clamp(18px,3vw,28px);
+}
+.cc-n{
+  font-family:'Outfit',sans-serif;
+  font-size:2.8rem;font-weight:200;
+  color:var(--or);opacity:.35;
+  line-height:1;margin-bottom:14px;
+}
+.cc h4{font-size:clamp(.9rem,2vw,1rem);font-weight:700;margin-bottom:8px;}
+.cc p{font-size:.82rem;color:var(--w80);line-height:1.85;}
+
+/* ─── SUPPORT ─── */
+.support-2col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,6vw,80px);
+  align-items:center;
+}
+.stag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.stag{
+  padding:5px 14px;
+  border:1px solid var(--or-line);
+  font-size:.74rem;letter-spacing:.06em;
+  color:var(--or-lt);
+}
+
+/* ─── REASONS ─── */
+.reason-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.rc{background:var(--raise);overflow:hidden;}
+.rc-ph{height:170px;border-bottom:1px solid var(--line);}
+.rc-body{padding:clamp(18px,3vw,28px);}
+.rc-body h4{
+  font-size:clamp(.88rem,2vw,.98rem);font-weight:700;
+  padding-left:12px;border-left:2px solid var(--or);
+  margin-bottom:8px;line-height:1.5;
+}
+.rc-body p{font-size:.81rem;color:var(--w80);line-height:1.85;}
+
+/* ─── CORPORATE ─── */
+.corp-2col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,6vw,80px);
+  align-items:start;
+}
+.ctag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;}
+.ctag{
+  padding:4px 12px;
+  border:1px solid rgba(255,255,255,.25);
+  font-size:.73rem;color:var(--w80);
+}
+.ben-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  background:var(--line);
+}
+.ben{background:var(--base);padding:clamp(18px,3vw,26px);}
+.ben-n{
+  font-family:'Outfit',sans-serif;
+  font-size:1.4rem;font-weight:200;
+  color:var(--or);opacity:.5;
+  line-height:1;margin-bottom:10px;
+}
+.ben h5{font-size:.88rem;font-weight:700;margin-bottom:6px;}
+.ben p{font-size:.78rem;color:var(--w80);line-height:1.8;}
+.corp-note{
+  font-size:.72rem;color:var(--w55);
+  margin-top:12px;text-align:center;
+  padding-top:10px;border-top:1px solid var(--line);
+  letter-spacing:.06em;
+}
+
+/* ─── TRAINERS ─── */
+.trainer-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.tc{display:flex;background:var(--raise);}
+.tc-ph{width:clamp(90px,15vw,150px);flex-shrink:0;border-right:1px solid var(--line);}
+.tc-info{padding:clamp(18px,3vw,28px);}
+.tc-badge{
+  display:inline-block;
+  font-family:'Outfit',sans-serif;
+  font-size:.58rem;letter-spacing:.18em;
+  color:var(--or-lt);
+  border:1px solid var(--or-line);
+  padding:3px 9px;margin-bottom:10px;
+}
+.tc-info h4{font-size:clamp(.92rem,2.5vw,1.05rem);font-weight:700;margin-bottom:3px;}
+.tc-info .sub{font-size:.72rem;color:var(--or-lt);margin-bottom:8px;}
+.tc-info p{font-size:.8rem;color:var(--w80);line-height:1.85;}
+
+/* ─── PLANS ─── */
+.plan-cards{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.pc{
+  background:var(--raise);
+  padding:clamp(18px,3vw,32px) clamp(12px,2vw,18px);
+  text-align:center;
+  position:relative;
+}
+.pc.feat{background:var(--or);}
+.pc-name{
+  font-family:'Outfit',sans-serif;
+  font-size:.58rem;letter-spacing:.2em;
+  color:var(--w55);margin-bottom:12px;
+}
+.pc.feat .pc-name{color:rgba(255,255,255,.75);}
+.pc-price{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1.3rem,2.8vw,1.8rem);
+  font-weight:200;color:var(--or-lt);line-height:1;
+}
+.pc.feat .pc-price{color:var(--w);}
+.pc-sub{font-size:.65rem;color:var(--w55);margin-top:5px;}
+.pc.feat .pc-sub{color:rgba(255,255,255,.75);}
+.pc-detail{font-size:.76rem;color:var(--w80);margin-top:12px;line-height:1.7;}
+.pop-badge{
+  position:absolute;top:0;right:0;
+  background:var(--cream);color:var(--ink);
+  font-family:'Outfit',sans-serif;
+  font-size:.54rem;letter-spacing:.12em;padding:4px 8px;
+}
+.sdots{display:none;justify-content:center;gap:8px;margin-top:14px;}
+.sd{width:6px;height:6px;border-radius:50%;background:var(--w20);cursor:pointer;transition:background .2s;}
+.sd.on{background:var(--or);}
+.nut-card{
+  margin-top:10px;
+  background:var(--mid);
+  border:1px solid var(--line);
+  padding:clamp(18px,3vw,28px) clamp(20px,3vw,36px);
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;
+}
+.nut-card h4{font-size:.95rem;font-weight:700;margin-bottom:3px;}
+.nut-card p{font-size:.82rem;color:var(--w80);}
+.nut-price{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(1.5rem,3.5vw,2rem);
+  font-weight:200;color:var(--or-lt);line-height:1;
+}
+.nut-price small{font-size:.68rem;color:var(--w55);margin-left:4px;}
+
+/* ─── VOICE ─── */
+.voice-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.vc{
+  background:var(--cream);
+  padding:clamp(22px,4vw,40px);
+  position:relative;overflow:hidden;
+}
+.vc::before{
+  content:'"';font-size:8rem;line-height:1;
+  color:var(--or);opacity:.12;
+  position:absolute;top:-4px;left:14px;
+  font-family:Georgia,serif;pointer-events:none;
+}
+.vc-who{
+  font-family:'Outfit',sans-serif;
+  font-size:.7rem;letter-spacing:.16em;
+  color:var(--or);font-weight:500;margin-bottom:12px;
+}
+.vc p{
+  font-size:clamp(.85rem,2vw,.95rem);
+  color:#3d1e0a;
+  line-height:1.95;position:relative;z-index:1;
+}
+
+/* ─── FLOW ─── */
+.flow-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:var(--line);
+  margin-top:40px;
+}
+.fc{
+  background:var(--raise);
+  padding:clamp(24px,4vw,44px) clamp(18px,3vw,28px);
+  text-align:center;
+}
+.fc-circle{
+  width:clamp(52px,8vw,68px);
+  height:clamp(52px,8vw,68px);
+  border:1px solid var(--or-line);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(.95rem,2.5vw,1.2rem);
+  font-weight:200;color:var(--or-lt);
+}
+.fc h4{font-family:'Outfit',sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(--or-lt);margin-bottom:8px;}
+.fc p{font-size:.82rem;color:var(--w80);line-height:1.85;}
+
+/* ─── ACCESS ─── */
+.access-2col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,6vw,72px);
+  align-items:start;
+}
+.access-info h4{font-size:clamp(.98rem,2.5vw,1.15rem);font-weight:700;margin-bottom:22px;}
+.access-dl{display:grid;gap:16px;}
+.access-dt{
+  font-family:'Outfit',sans-serif;
+  font-size:.6rem;letter-spacing:.22em;
+  color:var(--or-lt);margin-bottom:2px;
+}
+.access-dd{font-size:.83rem;color:var(--w80);line-height:1.7;}
+.access-dd a{color:var(--or-lt);text-decoration:underline;text-decoration-color:var(--or-line);}
+.map-box{border:1px solid var(--line);overflow:hidden;}
+.map-box iframe{width:100%;height:clamp(220px,32vw,320px);border:none;display:block;}
+
+/* ─── FAQ ─── */
+.faq-list{margin-top:40px;}
+.qa{border-bottom:1px solid var(--line);padding:clamp(14px,2.5vw,20px) 0;cursor:pointer;}
+.qa:first-child{border-top:1px solid var(--line);}
+.qa-q{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;
+  font-size:clamp(.86rem,2vw,.96rem);font-weight:500;
+  transition:color .2s;
+}
+.qa:hover .qa-q{color:var(--or-lt);}
+.qa-icon{
+  width:26px;height:26px;flex-shrink:0;
+  border:1px solid var(--w20);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:var(--or-lt);
+  transition:transform .3s,background .2s;
+}
+.qa.open .qa-icon{transform:rotate(45deg);background:var(--w10);}
+.qa-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease,padding .3s;
+  font-size:clamp(.8rem,2vw,.88rem);color:var(--w80);line-height:2;
+}
+.qa.open .qa-a{max-height:300px;padding-top:10px;}
+
+/* ─── CONTACT ─── */
+.contact-inner{max-width:600px;margin:0 auto;padding:var(--sec) var(--pad);}
+.contact-inner>p{font-size:.86rem;color:var(--w80);margin-bottom:36px;}
+.cform{display:grid;gap:18px;}
+.cf-field label{
+  display:block;font-family:'Outfit',sans-serif;
+  font-size:.62rem;letter-spacing:.2em;color:var(--w55);margin-bottom:7px;
+}
+.cf-field input,.cf-field textarea{
+  width:100%;background:transparent;
+  border:none;border-bottom:1px solid var(--w20);
+  padding:9px 0;color:var(--w);
+  font-family:inherit;font-size:clamp(.85rem,2vw,.93rem);
+  outline:none;transition:border-color .2s;
+}
+.cf-field input:focus,.cf-field textarea:focus{border-bottom-color:var(--or);}
+.cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--w20);}
+.cf-field textarea{resize:vertical;}
+.consent-row{display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--w80);}
+.consent-row input{accent-color:var(--or);}
+.cf-submit{
+  padding:14px;background:var(--or);color:var(--w);
+  border:none;font-family:inherit;
+  font-size:clamp(.8rem,2vw,.88rem);font-weight:700;letter-spacing:.1em;
+  cursor:pointer;width:100%;transition:background .2s;
+}
+.cf-submit:hover{background:var(--or-lt);}
+
+/* ─── FOOTER ─── */
+.g-footer{
+  background:var(--base);
+  border-top:1px solid var(--line);
+  padding:clamp(32px,5vw,48px) var(--pad);
+  text-align:center;
+}
+.f-logo{
+  font-family:'Outfit',sans-serif;font-weight:300;
+  font-size:clamp(.9rem,3vw,1.05rem);letter-spacing:.22em;
+  color:var(--w55);margin-bottom:14px;
+}
+.f-logo em{font-style:normal;color:var(--or);}
+.g-footer p{font-size:.7rem;color:var(--w55);line-height:2.3;}
+.g-footer a{color:var(--w80);}
+
+/* ─── STICKY ─── */
+.sticky{
+  position:fixed;bottom:22px;right:22px;z-index:300;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+  transform:translateZ(0);backface-visibility:hidden;will-change:opacity;
+}
+.sticky.show{opacity:1;pointer-events:auto;}
+
+/* ─── RESPONSIVE ≤768px ─── */
+@media(max-width:768px){
+  .hero-grid,.support-2col,.corp-2col,.access-2col{grid-template-columns:1fr;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  .concept-grid,.reason-grid,.voice-grid,.flow-grid{grid-template-columns:1fr;}
+  .trainer-grid{grid-template-columns:1fr;}
+  .tc{flex-direction:column;}
+  .tc-ph{width:100%;height:150px;}
+  .plan-cards{
+    display:flex;overflow-x:scroll;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    background:transparent;gap:2px;margin-top:32px;
+  }
+  .plan-cards::-webkit-scrollbar{display:none;}
+  .pc{flex:0 0 70vw;max-width:260px;scroll-snap-align:center;}
+  .sdots{display:flex;}
+  .nut-card{flex-direction:column;align-items:flex-start;}
+  .fc{text-align:left;}
+  .fc-circle{margin:0 0 14px;}
+}
+@media(max-width:480px){
+  .hero-cta{flex-direction:column;}
+  .hero-cta .btn{text-align:center;}
+  .ben-grid{grid-template-columns:1fr;}
+  .sticky{bottom:14px;right:14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hd">
+  <span class="hd-logo">SALUD <em>GYM</em></span>
+  <a href="#contact" class="btn btn-or" style="padding:8px 20px;font-size:.76rem;">体験を申し込む</a>
+</header>
+
+<div class="sticky" id="stickyCta">
+  <a href="#contact" class="btn btn-or">体験を申し込む</a>
+</div>
+
+<!-- ══ HERO — ダークブラウン背景 ══ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-chip">PERSONAL GYM — ASAKUSABASHI, TOKYO</span>
+      <h1 class="hero-ttl">健やかな<br><strong>毎日を。</strong></h1>
+      <p class="hero-sub">筋力トレーニング × コンディショニングで<br>健康寿命を伸ばす。</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-or">体験トレーニングを申し込む</a>
+        <a href="#plans" class="btn btn-ol">料金プランを見る</a>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="sbox"><div class="sbox-n" data-count="12" data-unit="年">0</div><div class="sbox-l">トレーナー<br>経験年数</div></div>
+      <div class="sbox or"><div class="sbox-n" data-count="2000" data-unit="+">0</div><div class="sbox-l">年間<br>セッション数</div></div>
+      <div class="sbox or"><div class="sbox-n" data-count="5" data-unit="種類">0</div><div class="sbox-l">サポート<br>カテゴリ</div></div>
+      <div class="sbox"><div class="sbox-badge">当日入会で<br>入会金 無料</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONCEPT — 少し明るいブラウン ══ -->
+<div class="sec-mid" style="border-top:1px solid var(--line);">
+  <div class="sec">
+    <span class="eyebrow">CONCEPT</span>
+    <h2 class="heading">選ばれる<strong>3つの</strong>理由</h2>
+    <div class="rule"></div>
+    <div class="concept-grid">
+      <div class="cc"><div class="cc-n">01</div><h4>体験当日入会で入会金無料</h4><p>当日ご入会で入会金・体験料が無料。</p></div>
+      <div class="cc"><div class="cc-n">02</div><h4>有効期限なしの回数券</h4><p>自分のペースで通える期限なし回数券。</p></div>
+      <div class="cc"><div class="cc-n">03</div><h4>グループでも通える</h4><p>友達・家族と一緒にトレーニングできます。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUPPORT — クリーム背景（明るいセクション） ══ -->
+<div class="sec-cream" style="border-top:1px solid var(--or-line);">
+  <div class="sec">
+    <div class="support-2col">
+      <div class="ph" style="aspect-ratio:4/3;">PHOTO</div>
+      <div>
+        <span class="eyebrow">SUPPORT</span>
+        <h2 class="heading">オーダーメイドの<br><strong>サポート</strong></h2>
+        <div class="rule"></div>
+        <p class="body-text">カウンセリングで体の状態を分析し、目標に合ったプログラムを設計。コンディショニング・姿勢改善も取り入れ、苦手な方でも続けられます。</p>
+        <div class="stag-wrap">
+          <span class="stag">ダイエット</span>
+          <span class="stag">運動不足解消</span>
+          <span class="stag">姿勢改善</span>
+          <span class="stag">不調改善</span>
+          <span class="stag">高齢者サポート</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REASONS — ダークブラウン ══ -->
+<div style="background:var(--base);border-top:1px solid var(--or-line);">
+  <div class="sec">
+    <span class="eyebrow">REASON</span>
+    <h2 class="heading">Salud gymが<strong>違う</strong>ワケ</h2>
+    <div class="rule"></div>
+    <div class="reason-grid">
+      <div class="rc"><div class="rc-ph ph">PHOTO</div><div class="rc-body"><h4>完全個室でトレーニング</h4><p>他人の目を気にせず集中できる個室環境。</p></div></div>
+      <div class="rc"><div class="rc-ph ph">PHOTO</div><div class="rc-body"><h4>プロ・著名人も担当</h4><p>俳優・モデル・アスリートのトレーナーが担当。</p></div></div>
+      <div class="rc"><div class="rc-ph ph">PHOTO</div><div class="rc-body"><h4>プロテイン無料提供</h4><p>トレーニング後のリカバリーをその場でサポート。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CORPORATE — オレンジ背景（強調） ══ -->
+<div class="sec-or" style="border-top:1px solid rgba(255,255,255,.2);">
+  <div class="sec">
+    <div class="corp-2col">
+      <div>
+        <span class="eyebrow">CORPORATE SERVICE</span>
+        <h2 class="heading">企業出張<br><strong>トレーニング</strong></h2>
+        <div class="rule"></div>
+        <p class="body-text">トレーナーが企業へ直接訪問。オフィスの会議室・空きスペースで実施できるため、社員は移動ゼロで参加できます。単発から定期契約まで対応。</p>
+        <div class="ctag-wrap">
+          <span class="ctag">ストレッチ</span><span class="ctag">姿勢改善</span>
+          <span class="ctag">肩こり・腰痛予防</span><span class="ctag">運動不足解消</span>
+          <span class="ctag">軽運動セッション</span><span class="ctag">個別カウンセリング</span>
+        </div>
+        <a href="#contact" class="btn btn-cream">法人のお問い合わせ</a>
+      </div>
+      <div>
+        <div class="ben-grid">
+          <div class="ben"><div class="ben-n">01</div><h5>福利厚生の充実</h5><p>社員ケアで職場の魅力を高めます。</p></div>
+          <div class="ben"><div class="ben-n">02</div><h5>健康経営の推進</h5><p>健康経営優良法人認定にも貢献。</p></div>
+          <div class="ben"><div class="ben-n">03</div><h5>従業員満足度向上</h5><p>身体ケアがモチベーションを上げます。</p></div>
+          <div class="ben"><div class="ben-n">04</div><h5>生産性向上</h5><p>コンディションが整い集中力がアップ。</p></div>
+        </div>
+        <p class="corp-note">単発〜定期契約まで対応 — オーダーメイド型</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRAINERS — 少し明るいブラウン ══ -->
+<div class="sec-mid" style="border-top:1px solid var(--line);">
+  <div class="sec">
+    <span class="eyebrow">TRAINERS</span>
+    <h2 class="heading">担当<strong>トレーナー</strong></h2>
+    <div class="rule"></div>
+    <div class="trainer-grid">
+      <div class="tc">
+        <div class="tc-ph ph">PHOTO</div>
+        <div class="tc-info"><span class="tc-badge">HEAD TRAINER</span><h4>林田 卓也</h4><p class="sub">トレーナー歴 12年</p><p>大手ジムで年間2,000本超のセッションを担当。プロスポーツチームの帯同経験も持つ。</p></div>
+      </div>
+      <div class="tc">
+        <div class="tc-ph ph">PHOTO</div>
+        <div class="tc-info"><span class="tc-badge">TRAINER</span><h4>女性トレーナー</h4><p class="sub">近日公開</p><p>女性のお客様も安心して相談できるトレーナーを近日公開予定です。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PLANS — ダークブラウン ══ -->
+<div style="background:var(--base);border-top:1px solid var(--line);" id="plans">
+  <div class="sec">
+    <span class="eyebrow">PRICE</span>
+    <h2 class="heading">料金<strong>プラン</strong></h2>
+    <div class="rule"></div>
+    <div class="plan-cards" id="planCards">
+      <div class="pc"><div class="pc-name">TRIAL</div><div class="pc-price">¥4,400</div><div class="pc-sub">税込 / 60分</div><div class="pc-detail">体験トレーニング<br>当日入会で入会金無料</div></div>
+      <div class="pc"><div class="pc-name">SINGLE</div><div class="pc-price">¥8,800</div><div class="pc-sub">税込 / 60分</div><div class="pc-detail">都度利用 / 予約制</div></div>
+      <div class="pc feat"><span class="pop-badge">POPULAR</span><div class="pc-name">5 SESSIONS</div><div class="pc-price">¥42,000</div><div class="pc-sub">1回あたり ¥8,500</div><div class="pc-detail">回数券5回 / 有効期限なし</div></div>
+      <div class="pc"><div class="pc-name">10 SESSIONS</div><div class="pc-price">¥80,000</div><div class="pc-sub">1回あたり ¥8,000</div><div class="pc-detail">回数券10回 / 有効期限なし</div></div>
+      <div class="pc"><div class="pc-name">GROUP</div><div class="pc-price">¥12,000</div><div class="pc-sub">60分 / 2〜3名</div><div class="pc-detail">グループトレーニング<br>要事前連絡</div></div>
+    </div>
+    <div class="sdots" id="planDots">
+      <div class="sd on" data-i="0"></div><div class="sd" data-i="1"></div><div class="sd" data-i="2"></div><div class="sd" data-i="3"></div><div class="sd" data-i="4"></div>
+    </div>
+    <div class="nut-card">
+      <div><h4>食事管理サポート</h4><p>プロテイン無料提供 ／ 食事メニュー作成</p></div>
+      <div class="nut-price">¥3,000<small>/ 月額（税込）</small></div>
+    </div>
+    <p style="text-align:center;margin-top:36px;"><a href="#contact" class="btn btn-or">体験トレーニングを申し込む</a></p>
+  </div>
+</div>
+
+<!-- ══ VOICE — クリーム背景 ══ -->
+<div class="sec-cream" style="border-top:1px solid var(--or-line);">
+  <div class="sec">
+    <span class="eyebrow">MEMBER'S VOICE</span>
+    <h2 class="heading">お客様の<strong>声</strong></h2>
+    <div class="rule"></div>
+    <div class="voice-grid">
+      <div class="vc"><p class="vc-who">30代女性</p><p>コンディショニングで姿勢が改善。ワンピースが似合う体になりました。</p></div>
+      <div class="vc"><p class="vc-who">40代男性</p><p>肩こり・腰痛が改善し、趣味のゴルフを思い切り楽しめるようになりました。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FLOW — ブラウン ══ -->
+<div class="sec-mid" style="border-top:1px solid var(--line);">
+  <div class="sec">
+    <span class="eyebrow">FLOW</span>
+    <h2 class="heading">ご入会までの<strong>流れ</strong></h2>
+    <div class="rule"></div>
+    <div class="flow-grid">
+      <div class="fc"><div class="fc-circle">01</div><h4>APPLY</h4><p>LINEから希望日時を送信して申し込み。</p></div>
+      <div class="fc"><div class="fc-circle">02</div><h4>EXPERIENCE</h4><p>体験トレーニングで課題・目標を共有。</p></div>
+      <div class="fc"><div class="fc-circle">03</div><h4>START</h4><p>プラン提案後、本格トレーニング開始。</p></div>
+    </div>
+    <p style="text-align:center;margin-top:44px;"><a href="#contact" class="btn btn-or">無料体験を申し込む</a></p>
+  </div>
+</div>
+
+<!-- ══ ACCESS — ダークブラウン ══ -->
+<div style="background:var(--base);border-top:1px solid var(--line);">
+  <div class="sec">
+    <div class="access-2col">
+      <div>
+        <span class="eyebrow">ACCESS</span>
+        <h2 class="heading">アクセス</h2>
+        <div class="rule"></div>
+        <div class="access-info">
+          <h4>Salud Gym</h4>
+          <div class="access-dl">
+            <div><p class="access-dt">ADDRESS</p><p class="access-dd">〒111-0054 東京都台東区鳥越２丁目２−１<br>Eterno べんけい101</p></div>
+            <div><p class="access-dt">NEAREST STATION</p><p class="access-dd">浅草橋駅 徒歩7分</p></div>
+            <div><p class="access-dt">TEL</p><p class="access-dd"><a href="tel:09098983309">090-9898-3309</a></p></div>
+            <div><p class="access-dt">MAIL</p><p class="access-dd"><a href="mailto:passerelle.tas@gmail.com">passerelle.tas@gmail.com</a></p></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-box">
+        <iframe src="https://maps.google.com/maps?q=東京都台東区鳥越2丁目2-1&t=&z=17&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FAQ — 少し明るいブラウン ══ -->
+<div class="sec-mid" style="border-top:1px solid var(--line);">
+  <div class="sec">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="heading">よくある<strong>質問</strong></h2>
+    <div class="rule"></div>
+    <div class="faq-list">
+      <div class="qa" onclick="this.classList.toggle('open')"><div class="qa-q">初心者でも大丈夫ですか？<span class="qa-icon">+</span></div><div class="qa-a">もちろんです。トレーナーが基礎からサポートします。</div></div>
+      <div class="qa" onclick="this.classList.toggle('open')"><div class="qa-q">怪我をした過去があるのですが？<span class="qa-icon">+</span></div><div class="qa-a">状態を伺いながら最適なメニューをご提案します。安心してご相談ください。</div></div>
+      <div class="qa" onclick="this.classList.toggle('open')"><div class="qa-q">支払い方法は？<span class="qa-icon">+</span></div><div class="qa-a">現金、クレジットカード（Visa・Mastercard・JCB・Amex・Discover・Diners）、PayPayが使えます。</div></div>
+      <div class="qa" onclick="this.classList.toggle('open')"><div class="qa-q">複数人は何人までですか？<span class="qa-icon">+</span></div><div class="qa-a">トレーナー1人に対してお客様2〜3名まで。事前にご連絡ください。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT — ダークブラウン ══ -->
+<div style="background:var(--base);border-top:1px solid var(--line);" id="contact">
+  <div class="contact-inner">
+    <span class="eyebrow">CONTACT</span>
+    <h2 class="heading">お問い合わせ /<br><strong>無料体験申込</strong></h2>
+    <div class="rule"></div>
+    <p>お気軽にご連絡ください。</p>
+    <form onsubmit="return false;" class="cform">
+      <div class="cf-field"><label>お名前 *</label><input type="text" required placeholder="山田 太郎"></div>
+      <div class="cf-field"><label>メールアドレス *</label><input type="email" required placeholder="example@email.com"></div>
+      <div class="cf-field"><label>電話番号 *</label><input type="tel" required placeholder="090-0000-0000"></div>
+      <div class="cf-field"><label>ご質問・ご要望</label><textarea rows="4" placeholder="お気軽にどうぞ"></textarea></div>
+      <div class="consent-row"><input type="checkbox" id="agree" required><label for="agree">プライバシーポリシーに同意する</label></div>
+      <button type="submit" class="cf-submit">送信する →</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="g-footer">
+  <div class="f-logo">SALUD <em>GYM</em></div>
+  <p>運営：ｐａｓｓｅｒｅｌｌｅ合同会社</p>
+  <p>〒111-0054 東京都台東区鳥越２丁目２−１ Eterno べんけい101</p>
+  <p><a href="mailto:passerelle.tas@gmail.com">passerelle.tas@gmail.com</a> ｜ <a href="tel:09098983309">090-9898-3309</a></p>
+  <p style="margin-top:16px;color:var(--w20);">&copy; 2026 Salud Gym. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.querySelectorAll('[data-count]').forEach(el=>{
+  new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    const t=+el.dataset.count,u=el.dataset.unit||'',d=1400,t0=performance.now();
+    (function tick(n){const p=Math.min((n-t0)/d,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(ease*t).toLocaleString()+u;if(p<1)requestAnimationFrame(tick);else el.textContent=t.toLocaleString()+u;})(performance.now());
+  },{threshold:.5}).observe(el);
+});
+const sc=document.getElementById('stickyCta');
+let tk=false;
+window.addEventListener('scroll',()=>{if(!tk){requestAnimationFrame(()=>{sc.classList.toggle('show',scrollY>400);tk=false;});tk=true;}},{passive:true});
+(function(){
+  const sl=document.getElementById('planCards'),dots=document.querySelectorAll('.sd');
+  if(!sl||!dots.length)return;
+  dots.forEach(d=>d.addEventListener('click',()=>{const cs=sl.querySelectorAll('.pc');const i=+d.dataset.i;if(cs[i])cs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}));
+  sl.addEventListener('scroll',()=>{const cs=sl.querySelectorAll('.pc');let cl=0,mn=Infinity;cs.forEach((c,i)=>{const dv=Math.abs(c.getBoundingClientRect().left-sl.getBoundingClientRect().left);if(dv<mn){mn=dv;cl=i;}});dots.forEach((d,i)=>d.classList.toggle('on',i===cl));},{passive:true});
+})();
+</script>
+</body>
+</html>
